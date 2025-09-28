@@ -1,0 +1,26 @@
+# Copy to config.toml and edit.
+
+[LLM]
+# For OpenAI:
+# base_url = "https://api.openai.com/v1"
+# api_key = "YOUR_OPENAI_KEY"
+# model = "gpt-4o-mini"
+# For local (LM Studio / vLLM / llama.cpp):
+base_url = "http://localhost:1234/v1"
+api_key = "DUMMY"
+model = "gpt-4o-mini"
+temperature = 0.7
+max_output_tokens = 600
+
+[AUDIO]
+voice_enabled = true
+rate_wpm = 190
+volume = 1.0
+
+[STT]
+backend = "speech_recognition_api"
+sample_rate = 16000
+
+[UX]
+persona = "Playful and kind"
+show_feedback_every_turn = true

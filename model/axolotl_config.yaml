@@ -1,0 +1,30 @@
+base_model: meta-llama/Meta-Llama-3.1-8B-Instruct
+load_in_4bit: true
+
+datasets:
+  - path: model/datasets/flirtcoach_train.jsonl
+    type: chatml
+  - path: model/datasets/flirtcoach_dev.jsonl
+    type: chatml
+    split: validation
+
+output_dir: model/outputs/flirtcoach-lora
+adapter: lora
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+sequence_len: 2048
+sample_packing: true
+
+train_on_inputs: true
+group_by_length: true
+bf16: true
+gradient_accumulation_steps: 2
+micro_batch_size: 2
+warmup_steps: 50
+learning_rate: 2e-4
+num_epochs: 3
+optimizer: adamw_torch
+lr_scheduler: cosine
